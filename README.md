@@ -15,7 +15,7 @@ Docs: [what is what](docs/01-what-is-what.md) · [working habits](docs/02-workin
 ## Quick start (you do it)
 
 ```bash
-git clone https://github.com/farhanridho/presales-ai-kit.git
+git clone https://github.com/ics-compute/presales-ai-kit.git
 cd presales-ai-kit
 python3 -m pip install -r requirements.txt        # Python libraries (see SYSTEM-REQUIREMENTS.md)
 npm install                                        # optional: pptxgenjs and docx helpers (Node 20+)
