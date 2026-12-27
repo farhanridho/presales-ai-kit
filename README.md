@@ -24,7 +24,7 @@ python3 install/install.py                         # installs, skips anything yo
 python3 install/install.py verify                  # checks skill headers, the router, dependencies
 ```
 
-Access: the repository is private. Ask the owner (Farhan Ridho) to add your GitHub account. Until the work on branch `initial-kit` is merged into `main`, clone that branch: `git clone -b initial-kit https://github.com/farhanridho/presales-ai-kit.git`. The repository may move to the ICS organization later; the owner will announce the new URL.
+Access: the repository is private. Ask the owner (Farhan Ridho) to add your GitHub account. The repository may move to the ICS organization later; the owner will announce the new URL.
 
 Windows: `powershell -ExecutionPolicy Bypass -File install\install.ps1 --dry-run` (then without `--dry-run`).
 Then restart Kiro or open a new chat. Remove everything the kit added with `python3 install/install.py uninstall`.
