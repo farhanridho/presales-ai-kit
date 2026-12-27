@@ -73,6 +73,7 @@ If a user asked you to "read the README and set up the kit", do exactly this. Wo
 | `agents/` | `ics-validator.json` (reviewer agent definition) | only with `--with-agents` |
 | `mcp/` | Source of the Google Drive and Gmail MCP servers, config example. No credentials | you configure it |
 | `portable/` | Instructions and prompts for ChatGPT, Gemini, Claude | read by the assistant |
+| `session/` | The single-file HTML presentation for the sharing session. Open it in Chrome (arrow keys, Space, `G` for the slide list) | n/a |
 | `extras/kirocrew/` | Multi-agent examples from Kiro Crew (supervisor/worker, council). Reference only | not installed |
 | `from-laptop/` | Script to collect local Kiro assets (for example REA) into the kit | n/a |
 | `install/` | Installer (`install.py`, `.sh`, `.ps1`), portable index builder | n/a |
