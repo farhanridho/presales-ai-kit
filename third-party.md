@@ -12,6 +12,7 @@ These skills were written by others and are copied here with their license files
 | `canvas-design`, `theme-factory` | Posters, themed artifacts | Apache 2.0 | anthropics/skills |
 | `skill-creator`, `mcp-builder`, `webapp-testing` | Build skills and MCP servers, test web apps | Apache 2.0 | anthropics/skills |
 | `aws-well-architected-review` | Well-Architected review of code, IaC and diagrams | Apache 2.0 | see `LICENSE` |
+| `reverse-engineer-anything` (REA) | Explain how a shipped app, binary or web app works, with evidence. Needs the `rea` MCP server | MIT (morluto) | github.com/morluto/rea, pinned in `SOURCE.txt`. Read `DISCLAIMER.md` (authorized use only) |
 
 Not included on purpose: Anthropic's `brand-guidelines` (it carries Anthropic's own brand; ICS work follows the ICS Brand Kit 2026).
 

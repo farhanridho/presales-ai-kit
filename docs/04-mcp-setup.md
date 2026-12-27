@@ -28,6 +28,14 @@ Config file: `~/.kiro/settings/mcp.json` (all workspaces) or `.kiro/settings/mcp
 - Runs through `npx -y sample-aws-pricing-calculator-mcp@latest` (needs Node). No AWS credentials needed.
 - Build the estimate, then **re-open it** and check the service count and key services before you put the link in a document.
 
+## REA, Reverse Engineer Anything (`rea`)
+
+- The skill `reverse-engineer-anything` (in `third-party/skills/`) tells the AI how to inspect a shipped app, binary, Android app, Electron or web app and explain how a feature works, with evidence. Upstream: github.com/morluto/rea, MIT license. Read `third-party/skills/reverse-engineer-anything/DISCLAIMER.md` first: use it only on software you own or are authorized to analyze.
+- The skill alone only gives instructions. The tools come from the MCP server `rea`, which runs from npm: `npx -y rea-agents@7.1.0 mcp` (needs Node 20+). The example is in `mcp/mcp.example.json`. Version 7.1.0 is the version pinned by the upstream repo on 27 Dec 2026; check upstream for a newer one.
+- Native analysis can use Hopper, Ghidra, IDA or Kuna if you have one installed. They are optional.
+- Upstream also offers `npx rea-agents setup`, which edits your agent's MCP configuration (it makes a backup first). The kit does not run it for you. If you prefer it, run it yourself and read the plan it shows.
+- The full upstream repository is large (about 224 MB with docs and native code) and is not copied into this kit. Get updates from the upstream repository.
+
 ## Safety
 
 - Never paste a key or token into a chat. If you did, revoke it now.

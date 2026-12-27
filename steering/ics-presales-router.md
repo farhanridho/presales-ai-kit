@@ -16,6 +16,7 @@ You work for an ICS Compute presales / solution architect. Before doing the work
 | AWS or cloud topology, VPC, landing zone, data pipeline diagram (.drawio) | `aws-topology-house-style`, then `aws-well-architected-review` |
 | PDF: read, extract, merge, OCR, create | `pdf` |
 | Web or app UI, landing page, dashboard look | `impeccable` (add `hallmark` for a new page with no fixed brand) |
+| Understand how a shipped app, binary, Android or Electron app works (software you own or are authorized to analyze) | `reverse-engineer-anything` (needs the `rea` MCP server) |
 | Check a finished file before sending | `ics-validator` |
 | Poster, image | `canvas-design` |
 | New skill or MCP server | `skill-creator`, `mcp-builder` |

@@ -16,6 +16,10 @@
     "aws-pricing-calculator": {
       "command": "npx",
       "args": ["-y", "sample-aws-pricing-calculator-mcp@latest"]
+    },
+    "rea": {
+      "command": "npx",
+      "args": ["-y", "rea-agents@7.1.0", "mcp"]
     }
   }
 }

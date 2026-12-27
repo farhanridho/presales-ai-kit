@@ -1,0 +1,4 @@
+morluto/rea @ 126cc14671cac65d62378f58234b8dba0a0437eb (2026-12-27), path .agents/skills/reverse-engineer-anything
+License: MIT (see LICENSE). Responsible use: see DISCLAIMER.md.
+Upstream: https://github.com/morluto/rea , site https://rea.tools/
+The REA MCP server itself is NOT copied; it runs from npm (rea-agents). See docs/04-mcp-setup.md.
