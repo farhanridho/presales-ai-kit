@@ -15,7 +15,7 @@ Docs: [what is what](docs/01-what-is-what.md) · [working habits](docs/02-workin
 ## Quick start (you do it)
 
 ```bash
-git clone https://github.com/ics-compute/presales-ai-kit.git
+git clone https://github.com/farhanridho/presales-ai-kit.git
 cd presales-ai-kit
 python3 -m pip install -r requirements.txt        # Python libraries (see SYSTEM-REQUIREMENTS.md)
 npm install                                        # optional: pptxgenjs and docx helpers (Node 20+)
@@ -23,6 +23,8 @@ python3 install/install.py --dry-run               # shows what would change; ch
 python3 install/install.py                         # installs, skips anything you already have
 python3 install/install.py verify                  # checks skill headers, the router, dependencies
 ```
+
+Access: the repository is private. Ask the owner (Farhan Ridho) to add your GitHub account. Until the work on branch `initial-kit` is merged into `main`, clone that branch: `git clone -b initial-kit https://github.com/farhanridho/presales-ai-kit.git`. The repository may move to the ICS organization later; the owner will announce the new URL.
 
 Windows: `powershell -ExecutionPolicy Bypass -File install\install.ps1 --dry-run` (then without `--dry-run`).
 Then restart Kiro or open a new chat. Remove everything the kit added with `python3 install/install.py uninstall`.
