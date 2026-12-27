@@ -1,0 +1,160 @@
+{
+  "customer_full_name": "PT. Insera Sena",
+  "customer_short": "Insera Sena",
+  "customer_code": "INSERA",
+  "customer_address": "[TBC - registered business address of PT. Insera Sena]",
+  "customer_contact_name": "Leonardo Agustinus Kartono",
+  "customer_contact_email": "leonardo.agustinus@insera.co.id",
+  "customer_ap_name": "<Customer Account Payable Name>",
+  "customer_ap_email": "<Customer Account Payable Corporate Email>",
+  "customer_billing_address": "",
+  "customer_billing_phone": "",
+  "project_title": "Proof of Concept Finance Analytics with Amazon Quick",
+  "project_location": "Sidoarjo, East Java",
+  "sow_number": "ICS-SOW/PS/XXX",
+  "version": "1.0",
+  "sow_date_short": "16/11/2026",
+  "sow_date_long": "November 16, 2026",
+  "created_by": "Farhan Ridho",
+  "logo_path": "assets/logos/insera_polygon.png",
+
+  "exec_summary": [
+    {"label": "Current condition", "text": "PT. Insera Sena (Polygon Bikes) runs SAP ERP. Raw journal data is held in an on-premises MySQL 8 database (tables journals and journal_items), and a StarRocks data warehouse holds five tables: dim_companies, dim_financial_categories, dim_periods, fact_financial_statements (financial categories v2024) and fact_management_reports (financial categories v2026, partial). Both run on a single on-premises instance with no separate development environment."},
+    {"label": "", "text": "The v2024 financial categories already have complete mapping logic in the data warehouse. The Finance team is designing a new v2026 category structure, but the mapping rules from GL Account to the v2026 categories do not exist yet, and the Finance team does not use SQL."},
+    {"label": "Objective", "text": "The objective of this one-month Proof of Concept (PoC) is to show that Amazon Quick can give the Finance team governed, natural-language access to their financial data, and can help derive the GL Account to v2026 category mapping rules from the existing data."},
+    {"label": "High-level approach", "text": "ICS Compute will connect Amazon Quick to the on-premises MySQL 8 and StarRocks databases through a Site-to-Site VPN and an Amazon VPC in the AWS us-east-1 (N. Virginia) Region. ICS Compute will then build the Finance datasets, dashboards and natural-language Q&A in Amazon Quick, and analyse GL Account patterns in journal_items, using the v2024 mapping as the reference, to recommend v2026 mapping rules."},
+    {"label": "", "text": "The proposed connectivity approach includes:"},
+    {"bullet": "Creating an Amazon VPC with private subnets in us-east-1 for the Amazon Quick VPC connection."},
+    {"bullet": "Establishing a Site-to-Site VPN between the AWS Virtual Private Gateway and the PT. Insera Sena on-premises VPN device."},
+    {"bullet": "Connecting Amazon Quick to MySQL 8 and to StarRocks through the MySQL-compatible connector, with read-only database accounts."},
+    {"label": "Business value", "text": "The Finance team will be able to ask questions about their financial data in plain language, without writing SQL or waiting for IT. The AI-assisted category mapping will shorten the work needed to move financial reporting to the v2026 structure, and the PoC will give PT. Insera Sena a tested connection pattern for wider use of Amazon Quick."}
+  ],
+
+  "customer_team": [
+    {"name": "Leonardo Agustinus Kartono", "title": "TBC", "email": "leonardo.agustinus@insera.co.id"},
+    {"name": "Nicko Wijana", "title": "TBC", "email": "nicko.wijana@insera.co.id"}
+  ],
+  "ics_team": [
+    {"name": "TBC", "title": "Project Manager", "email": "TBC"},
+    {"name": "Farhan Ridho", "title": "Data Specialist", "email": "farhan.ridho@icscompute.com"},
+    {"name": "Tommy Andriawan", "title": "TBC", "email": "TBC"},
+    {"name": "Abigail Gabriella W.", "title": "TBC", "email": "TBC"}
+  ],
+  "ics_signer_name": "Farhan Ridho",
+  "ics_signer_title": "Data Specialist",
+
+  "success_intro": "The PoC will be considered successful when the following minimum requirements are met:",
+  "success_criteria": [
+    {"title": "Network Connectivity", "text": "The Site-to-Site VPN between the AWS VPC in us-east-1 and the PT. Insera Sena on-premises network is established and stable."},
+    {"title": "Data Source Connection", "text": "Amazon Quick connects to the on-premises MySQL 8 and StarRocks databases and refreshes data successfully."},
+    {"title": "Finance Dashboard", "text": "At least one Finance dashboard is built and its figures match the StarRocks data warehouse."},
+    {"title": "Natural-Language Q&A", "text": "Finance users can ask the agreed finance questions in natural language and receive correct answers without writing SQL."},
+    {"title": "v2026 Category Mapping", "text": "Recommended GL Account to v2026 category mapping rules are delivered and reviewed by the Finance team."},
+    {"title": "Acceptance", "text": "PT. Insera Sena approves the PoC results and signs the BAST."}
+  ],
+
+  "assumptions_intro": "Prior to the commencement of the Proof of Concept implementation, project preparation and technical coordination shall be completed by the ICS Compute team and PT. Insera Sena. The successful delivery of the services under this Statement of Work is based on the following Technical Assumptions and Project Assumptions.",
+  "technical_assumptions": [
+    {"title": "Amazon Quick Account Readiness", "text": "PT. Insera Sena shall provide an active Amazon Quick account (the trial accounts already provided by ICS Compute may be used) and the required administrator access for the PoC period."},
+    {"title": "AWS Account and Region", "text": "The PoC will use the AWS us-east-1 (N. Virginia) Region for Amazon Quick and the supporting VPC. Any change of Region shall be agreed in writing before implementation."},
+    {"title": "Site-to-Site VPN Readiness", "text": "PT. Insera Sena shall provide the following information before the VPN setup:", "bullets": ["On-premises VPN device type and model.", "Public IP address of the on-premises VPN device.", "On-premises IP address ranges (CIDR) to be routed to AWS.", "Firewall rules allowing traffic from the AWS VPC to MySQL 8 and StarRocks."]},
+    {"title": "Database Access", "text": "PT. Insera Sena shall provide read-only database accounts for MySQL 8 (journals, journal_items) and StarRocks (all five data warehouse tables)."},
+    {"title": "Single Production Instance", "text": "The on-premises databases run on a single instance with no separate development environment. All PoC access will be read-only to avoid any impact on the running system."},
+    {"title": "StarRocks Compatibility", "text": "StarRocks is accessed through the MySQL-compatible connector of Amazon Quick. Full compatibility will be validated during the PoC."},
+    {"title": "Finance Data and Definitions", "text": "PT. Insera Sena shall provide the KPI definitions, report layouts and the draft v2026 category structure required to build the dashboards and the mapping recommendation."}
+  ],
+  "spec_table": [
+    {"attribute": "On-premises MySQL 8 tables", "value": "journals, journal_items"},
+    {"attribute": "StarRocks data warehouse tables", "value": "dim_companies, dim_financial_categories, dim_periods, fact_financial_statements (v2024), fact_management_reports (v2026, partial)"},
+    {"attribute": "Amazon Quick Region", "value": "us-east-1 (N. Virginia)"},
+    {"attribute": "Connectivity", "value": "Site-to-Site VPN (IPsec) between AWS Virtual Private Gateway and the on-premises VPN device"},
+    {"attribute": "PoC duration", "value": "1 month (4 weeks)"},
+    {"attribute": "Amazon Quick users (cost basis)", "value": "5 users: 2 Enterprise (dashboard authors), 3 Professional (Finance users)"}
+  ],
+  "project_assumptions": [
+    {"title": "Customer Project Team Availability", "text": "PT. Insera Sena shall appoint the required business and technical representatives for the PoC, including:", "bullets": ["Project owner or project manager.", "Network and security representative.", "Database / data warehouse representative.", "Finance business representative."]},
+    {"title": "Timely Provision of Prerequisites", "text": "All required accounts, credentials, network information and firewall approvals shall be provided before the related activity starts. Any delay may affect the PoC timeline."},
+    {"title": "PoC Scope Limitation", "text": "The PoC covers the Finance use case only and is limited to the activities and deliverables described in this Statement of Work."},
+    {"title": "Testing and Acceptance", "text": "PT. Insera Sena shall perform User Acceptance Testing (UAT) within the agreed PoC period and provide feedback in a timely manner."},
+    {"title": "AWS Consumption", "text": "AWS and Amazon Quick usage costs during the PoC are charged according to actual usage and are not included in the professional service fee."}
+  ],
+
+  "out_of_scope_intro": "Unless expressly stated otherwise in this Statement of Work, the following activities are considered out of scope for ICS Compute:",
+  "out_of_scope": [
+    "Any use case other than the agreed Finance use case.",
+    "Any change, redevelopment or performance tuning of the SAP ERP, MySQL 8 or StarRocks systems.",
+    "Fixing data warehouse design issues or source data quality issues (owned by PT. Insera Sena).",
+    "Final approval and implementation of the v2026 category mapping rules in the data warehouse; ICS Compute provides recommendations only.",
+    "Configuration, replacement or troubleshooting of on-premises network devices beyond the VPN information exchange.",
+    "Production-grade high availability, disaster recovery, or 24/7 operational support.",
+    "End-user training beyond the PoC knowledge transfer session."
+  ],
+
+  "scope_intro": "The project will be delivered using a structured and phased approach to ensure that the Amazon Quick Finance Analytics PoC is properly prepared, connected, built and validated within the agreed ICS Compute scope.",
+  "scope_phases": [
+    {"phase": "Prerequisites", "activities": "Confirm the Amazon Quick account, AWS access, VPN device details, IP ranges and read-only database accounts.", "deliverables": "Confirmed prerequisites and access."},
+    {"phase": "Initial Phase", "activities": "Hold the kickoff meeting, confirm scope, timeline, roles and finance KPI requirements.", "deliverables": "Kickoff meeting, deployment plan."},
+    {"phase": "Network Setup", "activities": "Create the VPC and subnets in us-east-1, configure the Virtual Private Gateway and Customer Gateway, and establish the Site-to-Site VPN.", "deliverables": "Working VPN connection to the on-premises network."},
+    {"phase": "Data Source Configuration", "activities": "Configure the Amazon Quick VPC connection and connect to MySQL 8 and StarRocks.", "deliverables": "Validated data sources and datasets in Amazon Quick."},
+    {"phase": "Finance Analytics", "activities": "Build the Finance dashboard and configure natural-language Q&A for the agreed finance questions.", "deliverables": "Finance dashboard and Q&A in Amazon Quick."},
+    {"phase": "v2026 Category Mapping", "activities": "Analyse GL Account patterns in journal_items against the v2024 mapping and fact_management_reports.", "deliverables": "Recommended GL Account to v2026 mapping rules."},
+    {"phase": "UAT", "activities": "Support Finance team testing, fix agreed issues within scope.", "deliverables": "UAT sign-off."},
+    {"phase": "Closure", "activities": "Prepare documentation, run a knowledge transfer session, hand over the PoC.", "deliverables": "PoC report, findings and recommendations, BAST."}
+  ],
+
+  "architecture_intro": "This topology represents the proposed PoC architecture, where the on-premises MySQL 8 and StarRocks databases of PT. Insera Sena act as the data sources, a Site-to-Site VPN provides private connectivity to AWS, and Amazon Quick in us-east-1 serves the Finance team.",
+  "architecture_components": [
+    {"title": "Data Sources - On-premises MySQL 8 and StarRocks", "text": "MySQL 8 holds the raw SAP journal data (journals, journal_items). StarRocks holds the five finance data warehouse tables."},
+    {"title": "Site-to-Site VPN", "text": "An IPsec Site-to-Site VPN connects the on-premises network to the AWS Virtual Private Gateway, so database traffic does not cross the public internet unencrypted."},
+    {"title": "Amazon VPC (us-east-1)", "text": "A VPC with private subnets hosts the network interfaces used by the Amazon Quick VPC connection."},
+    {"title": "Amazon Quick", "text": "Amazon Quick provides the datasets, Finance dashboard, natural-language Q&A and Spaces used by the Finance team.", "bullets": ["Quick Sight for dashboards and natural-language questions.", "Chat and agents for finance questions and mapping analysis.", "Spaces to organise the Finance resources."]},
+    {"title": "Security and Access Control", "text": "Read-only database accounts, VPN encryption in transit, AWS IAM roles and Amazon Quick user permissions control access to the finance data."}
+  ],
+
+  "cost_rows": [
+    {"description": "Dashboard authors", "service": "Amazon Quick Enterprise", "config": "2 users x USD 40/user/month (dashboard authoring, up to 18 agent hours/user/month)", "monthly": "80.00", "yearly": "960.00"},
+    {"description": "Finance users", "service": "Amazon Quick Professional", "config": "3 users x USD 20/user/month (chat, Q&A, dashboards, up to 8 agent hours/user/month)", "monthly": "60.00", "yearly": "720.00"},
+    {"description": "Account fee", "service": "Amazon Quick infrastructure fee", "config": "1 account x USD 250/month (flat fee for Professional/Enterprise plans)", "monthly": "250.00", "yearly": "3000.00"},
+    {"description": "In-memory datasets", "service": "Amazon Quick Sight SPICE", "config": "10 GB x USD 0.38/GB/month", "monthly": "3.80", "yearly": "45.60"},
+    {"description": "VPN S2S", "service": "AWS Site-to-Site VPN", "config": "1 VPN connection x 730 hours x USD 0.05/hour (us-east-1)", "monthly": "36.50", "yearly": "438.00"},
+    {"description": "Outbound DT", "service": "AWS Data Transfer", "config": "Inbound from on-premises 50 GB/month (free); outbound 10 GB/month x USD 0.09/GB", "monthly": "0.90", "yearly": "10.80"},
+    {"description": "Total", "service": "", "config": "", "monthly": "431.20", "yearly": "5174.40"}
+  ],
+  "cost_link": "Link Calc : https://calculator.aws/#/estimate?id=f857cba253ceff6625f2a1439e9e957a155d4ef3 (Site-to-Site VPN and Data Transfer). Amazon Quick is not available in the AWS Pricing Calculator; its prices are taken from the official Amazon Quick pricing page (aws.amazon.com/quick/pricing), November 2026. The Amazon Quick 30-day free trial (up to 25 users, subscription and infrastructure fee waived) may cover the first PoC month.",
+
+  "milestone_tasks": [
+    {"no": "1", "name": "Prerequisites", "is_phase": true},
+    {"no": "1.1", "name": "Confirm Amazon Quick account and administrator access", "ics": "CI", "cust": "RA", "week": "0"},
+    {"no": "1.2", "name": "Provide VPN device details, public IP and on-premises IP ranges", "ics": "CI", "cust": "RA", "week": "0"},
+    {"no": "1.3", "name": "Provide read-only accounts for MySQL 8 and StarRocks", "ics": "CI", "cust": "RA", "week": "0"},
+    {"no": "2", "name": "Initial Phase", "is_phase": true},
+    {"no": "2.1", "name": "Create Deployment Plan", "ics": "RA", "cust": "CI", "week": "1"},
+    {"no": "2.2", "name": "Review and Approval Deployment Plan", "ics": "CI", "cust": "RA", "week": "1"},
+    {"no": "2.3", "name": "Kick Off meeting", "ics": "RA", "cust": "CI", "week": "1"},
+    {"no": "3", "name": "Network Setup", "is_phase": true},
+    {"no": "3.1", "name": "Create VPC, private subnets and route tables (us-east-1)", "ics": "RA", "cust": "CI", "week": "1"},
+    {"no": "3.2", "name": "Configure Virtual Private Gateway and Customer Gateway", "ics": "RA", "cust": "CI", "week": "1"},
+    {"no": "3.3", "name": "Configure on-premises VPN device", "ics": "CI", "cust": "RA", "week": "1"},
+    {"no": "3.4", "name": "Validate VPN tunnel and database reachability", "ics": "RA", "cust": "CI", "week": "1"},
+    {"no": "4", "name": "Data Source Configuration", "is_phase": true},
+    {"no": "4.1", "name": "Configure Amazon Quick VPC connection", "ics": "RA", "cust": "CI", "week": "2"},
+    {"no": "4.2", "name": "Connect Amazon Quick to MySQL 8", "ics": "RA", "cust": "CI", "week": "2"},
+    {"no": "4.3", "name": "Connect Amazon Quick to StarRocks", "ics": "RA", "cust": "CI", "week": "2"},
+    {"no": "4.4", "name": "Create and validate Finance datasets", "ics": "RA", "cust": "CI", "week": "2"},
+    {"no": "5", "name": "Finance Analytics", "is_phase": true},
+    {"no": "5.1", "name": "Build Finance dashboard", "ics": "RA", "cust": "CI", "week": "2"},
+    {"no": "5.2", "name": "Configure natural-language Q&A for finance questions", "ics": "RA", "cust": "CI", "week": "2"},
+    {"no": "6", "name": "v2026 Category Mapping", "is_phase": true},
+    {"no": "6.1", "name": "Analyse GL Account patterns in journal_items", "ics": "RA", "cust": "CI", "week": "3"},
+    {"no": "6.2", "name": "Prepare v2026 mapping recommendations", "ics": "RA", "cust": "CI", "week": "3"},
+    {"no": "6.3", "name": "Review mapping recommendations with Finance team", "ics": "CI", "cust": "RA", "week": "3"},
+    {"no": "7", "name": "UAT", "is_phase": true},
+    {"no": "7.1", "name": "UAT with Finance users", "ics": "CI", "cust": "RA", "week": "4"},
+    {"no": "7.2", "name": "Bug fixing and refinement", "ics": "RA", "cust": "CI", "week": "4"},
+    {"no": "8", "name": "Closure", "is_phase": true},
+    {"no": "8.1", "name": "PoC report, findings and recommendations", "ics": "RA", "cust": "CI", "week": "4"},
+    {"no": "8.2", "name": "Knowledge transfer session", "ics": "RA", "cust": "CI", "week": "4"},
+    {"no": "8.3", "name": "BAST - Project Closed", "ics": "RA", "cust": "CI", "week": "4"}
+  ],
+  "total_weeks": "4"
+}

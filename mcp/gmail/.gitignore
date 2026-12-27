@@ -1,0 +1,15 @@
+# Secrets & credentials — NEVER commit
+oauth-keys.json
+token.json
+*.key
+*.pem
+service-account.json
+
+# Personal signature (contains name/phone/address) — use the .example templates
+signature.txt
+signature.html
+
+# Python
+.venv/
+__pycache__/
+*.pyc

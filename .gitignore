@@ -1,0 +1,22 @@
+# Secrets: never commit
+token.json
+oauth-keys.json
+service-account*.json
+*.key
+*.pem
+.env
+.env.*
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Collected laptop assets stay local until reviewed (remove this line to commit them on a branch)
+from-laptop/collected-*/

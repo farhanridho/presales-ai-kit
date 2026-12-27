@@ -1,0 +1,15 @@
+<div style="font-family:Arial,sans-serif;font-size:13px;color:#222;line-height:1.5">
+  <p style="margin:0 0 14px 0"><br>Best Regards,</p>
+  <p style="margin:0 0 14px 0">
+    <strong>Your Name</strong><br>
+    Your Job Title<br>
+    <a href="mailto:your.email@example.com" style="color:#1155cc">your.email@example.com</a>
+  </p>
+  <p style="margin:0">
+    <strong>Your Company</strong><br>
+    Company Address Line 1<br>
+    Company Address Line 2<br>
+    Phone : +00-000000000<br>
+    <a href="https://www.example.com" style="color:#1155cc">www.example.com</a>
+  </p>
+</div>

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ICS: email is draft-first",
+      "description": "Before the Gmail MCP send_draft tool runs, remind the agent to preview the draft and wait for the user's explicit go-ahead. The gmail MCP in this kit also refuses to send without confirm=True. NOT TESTED inside Kiro yet; the matcher uses the documented @server/tool selector.",
+      "trigger": "PreToolUse",
+      "matcher": "@gmail/send_draft",
+      "action": {
+        "type": "agent",
+        "prompt": "You are about to send an email. Only continue if you already called preview_draft in this conversation, showed the user the recipients, subject and body, and the user explicitly said to send it (for example 'kirim' or 'send it'). Otherwise stop, show the preview and ask."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ICS: validate deliverables",
+      "description": "After a deliverable file is saved, remind the agent to run the ics-validator skill before handing it over. May not fire when a script (not the agent's file tool) writes the file; the always-on router steering rule 3 covers that case. NOT TESTED inside Kiro yet.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(xlsx|docx|pptx|drawio|pdf)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A deliverable file (xlsx, docx, pptx, drawio or pdf) was just saved. Before you tell the user it is done, validate it with the ics-validator skill (agent if installed, otherwise validate.py), fix Blockers and real Major items, and report the verdict and what you could not verify."
+      }
+    }
+  ]
+}

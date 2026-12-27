@@ -1,0 +1,1 @@
+zarazhangrui/frontend-slides @ 9906a34 2026-06-23 (plugins/frontend-slides/skills/frontend-slides)

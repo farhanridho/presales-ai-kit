@@ -1,0 +1,24 @@
+# Presales AI Kit: Python libraries used by the skills' scripts.
+# Install with:  python3 -m pip install -r requirements.txt
+# Python 3.9 or newer. Tested on Python 3.12.
+#
+# Core: needed for the ICS skills (ics-ppt, sow-generator, timeline-mandays-dataai, ics-validator, pdf)
+Pillow>=10.0
+python-docx>=1.1
+python-pptx>=1.0
+openpyxl>=3.1
+lxml>=5.0
+defusedxml>=0.7
+pdfplumber>=0.11
+pymupdf>=1.24
+pypdf>=4.0
+pypdfium2>=4.0
+reportlab>=4.0
+numpy>=1.26
+pyyaml>=6.0
+# Google Drive helpers used by sow-generator/render_preview.py and pdf/convert_to_pdf.py (optional at runtime,
+# only needed if you convert Office files to PDF through Drive)
+google-api-python-client>=2.120
+google-auth>=2.28
+
+# More packages are in requirements-optional.txt (OCR, MCP servers, browser testing).

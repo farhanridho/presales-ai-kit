@@ -1,0 +1,17 @@
+# Optional Python packages. Install only what you need:
+#   python3 -m pip install -r requirements-optional.txt
+
+# pdf skill: scanned PDFs and PDF -> image
+pdf2image>=1.17
+pytesseract>=0.3          # also needs the Tesseract program installed on your computer
+rapidocr-onnxruntime>=1.3 # OCR without installing Tesseract
+
+# mcp/ folder: Google Drive and Gmail MCP servers
+mcp>=1.2,<2               # the servers use FastMCP; mcp 2.x renames it and breaks them
+google-auth-oauthlib>=1.2 # Gmail OAuth (authorize.py)
+
+# webapp-testing skill and screenshots of HTML decks
+playwright>=1.45          # then run: python3 -m playwright install chromium
+
+# mcp-builder skill (only if you build MCP servers)
+anthropic>=0.40

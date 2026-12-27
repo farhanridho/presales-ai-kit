@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "gdrive": {
+      "command": "python3",
+      "args": ["/ABSOLUTE/PATH/TO/presales-ai-kit/mcp/gdrive/server.py"],
+      "env": { "GOOGLE_APPLICATION_CREDENTIALS": "/ABSOLUTE/PATH/TO/your-service-account.json" }
+    },
+    "gmail": {
+      "command": "python3",
+      "args": ["/ABSOLUTE/PATH/TO/presales-ai-kit/mcp/gmail/server.py"],
+      "env": {
+        "GMAIL_OAUTH_KEYS": "/ABSOLUTE/PATH/TO/oauth-keys.json",
+        "GMAIL_TOKEN_PATH": "/ABSOLUTE/PATH/TO/token.json"
+      }
+    },
+    "aws-pricing-calculator": {
+      "command": "npx",
+      "args": ["-y", "sample-aws-pricing-calculator-mcp@latest"]
+    }
+  }
+}

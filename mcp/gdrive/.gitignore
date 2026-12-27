@@ -1,0 +1,11 @@
+# Secrets — NEVER commit
+service-account.json
+*.key
+*.pem
+token.json
+oauth-keys.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc

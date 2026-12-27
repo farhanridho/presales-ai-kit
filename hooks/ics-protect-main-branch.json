@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ICS: no direct publish to main",
+      "description": "Blocks a shell tool call that publishes straight to main or master. Exit code 2 from the script blocks the call. NOT TESTED inside Kiro yet; verify with a harmless request that targets main with --dry-run.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": { "type": "command", "command": "python3 ~/.kiro/ics-hooks/protect_main_branch.py" },
+      "timeout": 10
+    }
+  ]
+}
